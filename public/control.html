@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Print Booth — Control</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/control.css">
+</head>
+<body>
+  <main>
+    <p class="eyebrow">TikTok LIVE</p>
+    <h1>Print Booth</h1>
+    <p class="lead">This page is the remote control. The game page is what you show on your phone while you are live.</p>
+
+    <section id="lock" class="card" hidden>
+      <h2>Password</h2>
+      <p class="hint" id="lockHint">Enter the control password.</p>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Password">
+      <button id="login" class="primary" type="button">Unlock</button>
+    </section>
+
+    <div id="app" hidden>
+      <section class="card">
+        <h2>Try it</h2>
+        <div class="actions">
+          <button type="button" data-script="likes">100 likes</button>
+          <button type="button" data-script="coin">1 coin</button>
+          <button type="button" data-script="big">30 coins</button>
+          <button type="button" data-script="vip">100 coins</button>
+        </div>
+        <p id="demoNote" class="hint">100 likes or any gift under 30 coins prints one normal photo. 30 coins prints a big photo. 100 coins prints a gold SUPER VIP photo.</p>
+        <button id="clear" class="text" type="button">Clear the page</button>
+      </section>
+
+      <section class="card">
+        <h2>Connect your LIVE</h2>
+        <label for="username">TikTok username</label>
+        <input id="username" autocomplete="off" spellcheck="false" placeholder="yourname">
+        <p class="hint">The name in tiktok.com/@yourname. Leave off the @.</p>
+        <div class="row">
+          <button id="connect" class="primary" type="button">Connect</button>
+          <button id="disconnect" class="text" type="button">Disconnect</button>
+        </div>
+        <p id="status" class="status">Not connected.</p>
+      </section>
+
+      <section class="card">
+        <h2>Game link</h2>
+        <p class="hint">Open this on the phone you are streaming from. Tap Full screen, then share that screen in TikTok.</p>
+        <input id="gameUrl" readonly>
+        <button id="copy" type="button">Copy game link</button>
+        <a id="openGame" class="primary link" href="/overlay">Open the game</a>
+      </section>
+
+      <section class="card">
+        <h2>Settings</h2>
+        <label for="booth">Booth name</label>
+        <input id="booth" maxlength="24" value="PRINT BOOTH">
+        <label for="bigMin">Big photo starts at</label>
+        <div class="inline"><input id="bigMin" type="number" min="2" value="30"><span>coins</span></div>
+        <label for="vipMin">SUPER VIP starts at</label>
+        <div class="inline"><input id="vipMin" type="number" min="2" value="100"><span>coins</span></div>
+        <label for="likes">Likes per normal photo</label>
+        <div class="inline"><input id="likes" type="number" min="1" value="100"><span>likes</span></div>
+        <label class="choice"><input id="follows" type="checkbox"> Also print when someone follows</label>
+        <label class="choice"><input id="sound" type="checkbox" checked> Printer sounds</label>
+        <input id="volume" type="range" min="0" max="1" step="0.05" value="0.45">
+        <p id="saved" class="hint">Changes save on this computer. On the free online host they reset when the site sleeps.</p>
+        <details>
+          <summary>Advanced</summary>
+          <label for="apiKey">Optional connection key</label>
+          <input id="apiKey" type="password" autocomplete="off" placeholder="Leave empty unless Connect keeps failing">
+          <label class="choice"><input id="clearKey" type="checkbox"> Remove the saved key</label>
+          <p class="hint">If Connect fails over and over, paste a free key from eulerstream.com, then restart.</p>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Recent</h2>
+        <ol id="log"></ol>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/js/control.js"></script>
+</body>
+</html>

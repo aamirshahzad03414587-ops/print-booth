@@ -1,0 +1,18 @@
+{
+  "name": "tiktok-live-printer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TikTok LIVE overlay that prints viewers' profile photos when they send gifts.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test shared/logic.test.js server/live.test.js server/app.test.js"
+  },
+  "dependencies": {
+    "tiktok-live-connector": "^2.6.0",
+    "ws": "^8.18.3"
+  }
+}

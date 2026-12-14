@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>Print Booth</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/overlay.css">
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <p class="tagline">let me print your picture</p>
+      <div class="brand-row">
+        <h1 id="boothName">PRINT BOOTH</h1>
+        <span class="live">LIVE</span>
+      </div>
+    </header>
+    <main class="paper" id="paper">
+      <div id="sheetHost"></div>
+      <div id="head" class="head" hidden></div>
+    </main>
+    <div id="statusBox" class="status-box" hidden></div>
+    <button id="fs" type="button">Full screen</button>
+    <div id="testPanel" hidden>
+      <button type="button" data-script="likes">100 likes</button>
+      <button type="button" data-script="coin">1 coin</button>
+      <button type="button" data-script="big">30 coins</button>
+      <button type="button" data-script="vip">100 coins</button>
+    </div>
+  </div>
+  <script type="module" src="/js/overlay.js"></script>
+</body>
+</html>

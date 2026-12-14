@@ -1,0 +1,16 @@
+{
+  "_comment": "Gifts of 1 coin up to bigMinCoins-1 print one normal photo. bigMinCoins and above print one big photo. vipMinCoins and above print a gold SUPER VIP photo. Every likesPerPrint likes from the same viewer prints one normal photo. A Rose combo prints one normal photo per Rose when the combo finishes.",
+  "bigMinCoins": 30,
+  "vipMinCoins": 100,
+  "likesPerPrint": 100,
+  "followPrints": false,
+  "boothName": "PRINT BOOTH",
+  "slotsPerPage": 4,
+  "maxPrintsPerEvent": 24,
+  "streakFlushMs": 5000,
+  "partialEjectMs": 0,
+  "soundEnabled": true,
+  "soundVolume": 0.45,
+  "port": 3000,
+  "eulerApiKey": ""
+}

@@ -1,0 +1,87 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: #f6f6f6;
+  color: #111;
+  font-family: Outfit, "Segoe UI", sans-serif;
+}
+
+body { padding: calc(env(safe-area-inset-top) + 20px) 16px 48px; }
+
+main { max-width: 640px; margin: 0 auto; }
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 4px 0 8px;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 42px;
+  letter-spacing: -0.03em;
+}
+
+h2 { margin: 0 0 8px; font-size: 20px; }
+
+.lead, .hint { color: #444; line-height: 1.45; }
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 0 0 14px;
+}
+
+label { display: block; font-weight: 650; margin: 12px 0 6px; }
+
+.choice { display: flex; gap: 8px; align-items: center; font-weight: 500; }
+
+input, button, .link {
+  font: 600 16px/1.2 Outfit, sans-serif;
+}
+
+input[type="text"], input[type="password"], input[type="number"], input:not([type]) {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+input[type="number"] { width: 96px; }
+
+.inline, .row, .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+button, .link {
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+  border-radius: 999px;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button.primary, .link.primary { background: #111; color: #fff; }
+button.text { border-color: transparent; background: transparent; padding-left: 0; }
+
+.status {
+  margin: 12px 0 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f3f3f3;
+}
+
+.status[data-state="live"] { background: #e7f6ea; }
+.status[data-state="waiting"], .status[data-state="connecting"], .status[data-state="reconnecting"] { background: #fff4d6; }
+
+#log { margin: 0; padding-left: 18px; }
+#log:empty::before { content: "Prints show up here."; color: #777; }
+
+details { margin-top: 10px; }
+summary { cursor: pointer; font-weight: 700; }
+input[type="range"] { width: 100%; }

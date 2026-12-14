@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: print-booth
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: CONTROL_PASSWORD
+        sync: false
+      - key: NODE_VERSION
+        value: "22"
