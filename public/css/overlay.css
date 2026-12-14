@@ -70,6 +70,64 @@ h1 {
   padding: 4px 7px;
 }
 
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #8d8d8d;
+}
+
+.dot.on {
+  background: #3ddc6e;
+  box-shadow: 0 0 8px #3ddc6e;
+}
+
+.guide {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 8px 6px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.guide figure {
+  margin: 0;
+  width: 76px;
+  text-align: center;
+}
+
+.guide img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.guide figcaption {
+  font-size: 11px;
+  line-height: 1.2;
+  color: #111;
+}
+
+.guide .prints {
+  display: block;
+  color: #666;
+  font-size: 10px;
+}
+
+#startHint {
+  display: block;
+  margin: 10px auto 0;
+  border: 0;
+  background: #111;
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font: 600 15px/1 Outfit, sans-serif;
+}
+
+#startHint[hidden] { display: none; }
+
 .paper {
   position: relative;
   flex: 1;
@@ -225,20 +283,6 @@ h1 {
 
 .status-box p { margin: 0; }
 .status-box[hidden] { display: none; }
-
-#fs {
-  position: absolute;
-  right: 12px;
-  bottom: calc(env(safe-area-inset-bottom) + 12px);
-  border: 0;
-  background: #111;
-  color: #fff;
-  border-radius: 999px;
-  padding: 10px 14px;
-  font: 600 14px/1 Outfit, sans-serif;
-}
-
-#fs[hidden] { display: none; }
 
 @media (min-aspect-ratio: 4 / 5) {
   body { background: #ececec; }

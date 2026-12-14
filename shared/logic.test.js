@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { chooseAvatar, imageSrc, isAllowedAvatarUrl, upgradeAvatarUrl } from "./avatar.js";
 import { GiftCounter } from "./gifts.js";
+import { matchGiftGuide } from "./giftGuide.js";
 import { createLikeTracker } from "./likes.js";
 import { applyJobs, createState, filledNames, reduce } from "./pages.js";
 import { jobsSince } from "./replay.js";
@@ -80,6 +81,28 @@ test("gifts under 30 coins print one normal photo, 30 is big, and 100 is VIP", (
   assert.equal(vip.jobs[0].kind, "vip");
   assert.equal(vip.finished[0].kind, "vip");
   assert.equal(vip.finished[0].print.nickname, "Layla");
+});
+
+test("the gift guide uses live TikTok pictures when the names match", () => {
+  const guide = matchGiftGuide([
+    { name: "Rosa", diamond_count: 10, image: { url_list: ["https://p16.tiktokcdn.com/rosa:100:100.webp"] } },
+    { name: "Rose", diamond_count: 1, image: { url_list: ["https://p16.tiktokcdn.com/rose:720:720.webp"] } },
+    { name: "Doughnut", diamond_count: 30, icon: { urlList: ["https://p16.tiktokcdn.com/doughnut:1080:1080.webp"] } },
+    { name: "Hand Heart", diamondCount: 100, image: { url: "https://p16.tiktokcdn.com/heart:100:100.webp" } },
+  ]);
+  const rose = guide.find((item) => item.key === "rose");
+  const doughnut = guide.find((item) => item.key === "doughnut");
+  const vip = guide.find((item) => item.key === "handheart");
+  const likes = guide.find((item) => item.key === "likes");
+  assert.equal(rose.coins, 1);
+  assert.match(rose.image, /rose:720:720/);
+  assert.equal(doughnut.coins, 30);
+  assert.match(doughnut.image, /1080:1080/);
+  assert.equal(vip.name, "Hand Heart");
+  assert.equal(vip.coins, 100);
+  assert.equal(vip.prints, "VIP");
+  assert.equal(likes.image, "/gifts/likes.svg");
+  assert.equal(likes.prints, "Normal");
 });
 
 test("likes are counted per viewer and print one normal photo every 100", () => {

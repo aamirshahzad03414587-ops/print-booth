@@ -50,10 +50,13 @@ test("demo gifts, settings, and reconnect replay go through the local server", a
   const health = await fetch(`${base}/api/health`);
   assert.equal(health.status, 200);
 
-  const overlay = await fetch(`${base}/overlay`);
-  const html = await overlay.text();
-  assert.equal(overlay.status, 200);
+  const home = await fetch(`${base}/`);
+  const html = await home.text();
+  assert.equal(home.status, 200);
   assert.match(html, /let me print your picture/);
+  assert.match(html, /Tap to start/);
+  const admin = await fetch(`${base}/admin`);
+  assert.match(await admin.text(), /Unlock/);
 
   const blocked = await fetch(`${base}/avatar?url=${encodeURIComponent("https://example.com/a.png")}`);
   assert.equal(blocked.status, 400);

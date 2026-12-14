@@ -15,15 +15,17 @@
       <p class="tagline">let me print your picture</p>
       <div class="brand-row">
         <h1 id="boothName">PRINT BOOTH</h1>
+        <span id="liveDot" class="dot" title="Waiting for the LIVE"></span>
         <span class="live">LIVE</span>
       </div>
     </header>
+    <section id="guide" class="guide" aria-label="What to send"></section>
+    <button id="startHint" type="button">Tap to start</button>
     <main class="paper" id="paper">
       <div id="sheetHost"></div>
       <div id="head" class="head" hidden></div>
     </main>
     <div id="statusBox" class="status-box" hidden></div>
-    <button id="fs" type="button">Full screen</button>
     <div id="testPanel" hidden>
       <button type="button" data-script="likes">100 likes</button>
       <button type="button" data-script="coin">1 coin</button>

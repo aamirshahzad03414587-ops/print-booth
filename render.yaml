@@ -7,6 +7,8 @@ services:
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
+      - key: TIKTOK_USERNAME
+        value: silversecretsketchbook
       - key: CONTROL_PASSWORD
         sync: false
       - key: NODE_VERSION

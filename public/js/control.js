@@ -22,8 +22,8 @@ const fields = {
 
 let applying = false;
 let saveTimer = null;
-gameUrl.value = `${location.origin}/overlay`;
-document.getElementById("openGame").href = "/overlay";
+gameUrl.value = `${location.origin}/`;
+document.getElementById("openGame").href = "/";
 username.value = localStorage.getItem("print-booth-username") || "";
 
 async function api(path, options = {}) {

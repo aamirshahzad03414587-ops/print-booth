@@ -6,9 +6,11 @@ import path from "node:path";
 import { WebSocketServer } from "ws";
 import { initialAvatarSvg } from "../shared/avatar.js";
 import { asNumber, GiftCounter, jobsForPerson, normalizeGiftEvent } from "../shared/gifts.js";
+import { defaultGiftGuide, matchGiftGuide } from "../shared/giftGuide.js";
 import { createLikeTracker } from "../shared/likes.js";
 import { jobsSince, pushBuffer } from "../shared/replay.js";
 import { mergeSettings, toPublicSettings } from "../shared/settings.js";
+import { cleanUsername } from "../shared/username.js";
 import { controlAllowed, isLocalAddress } from "./access.js";
 import { proxyAvatar } from "./avatarProxy.js";
 import { demoScript, PEOPLE } from "./demo.js";
@@ -16,9 +18,10 @@ import { createLiveSession } from "./live.js";
 import { createSettingsStore, repoRoot } from "./settingsStore.js";
 
 const PAGES = {
-  "/": "control.html",
-  "/control": "control.html",
+  "/": "overlay.html",
   "/overlay": "overlay.html",
+  "/admin": "control.html",
+  "/control": "control.html",
 };
 
 const TYPES = {
@@ -115,8 +118,9 @@ export async function startServer(options = {}) {
     state: "idle",
     username: "",
     roomId: "",
-    detail: "Not connected. You can still try the demo.",
+    detail: "Waiting for the LIVE.",
   };
+  let giftGuide = defaultGiftGuide();
 
   const server = http.createServer((req, res) => {
     handle(req, res).catch((err) => {
@@ -228,6 +232,12 @@ export async function startServer(options = {}) {
     onGift: acceptRaw,
     onLike: (data) => acceptLikes(data, asNumber(data?.likeCount ?? data?.like_count ?? data?.count, 0)),
     onFollow: acceptFollow,
+    onConnected: async (conn) => {
+      const list = await conn.fetchAvailableGifts?.();
+      const rows = Array.isArray(list) ? list : list?.gifts || list?.gift_list || [];
+      giftGuide = matchGiftGuide(rows);
+      broadcast({ type: "giftGuide", gifts: giftGuide });
+    },
     onStatus(next) {
       status = next;
       broadcast({ type: "status", status });
@@ -253,7 +263,7 @@ export async function startServer(options = {}) {
   }, 15000);
 
   wss.on("connection", (ws) => {
-    ws.send(JSON.stringify({ type: "welcome", settings: toPublicSettings(settings), status }));
+    ws.send(JSON.stringify({ type: "welcome", settings: toPublicSettings(settings), status, giftGuide }));
     ws.on("message", (buf) => {
       let message;
       try {
@@ -483,24 +493,25 @@ export async function startServer(options = {}) {
   });
   const address = server.address();
   const shownPort = address.port;
-  const controlUrl = `http://127.0.0.1:${shownPort}/`;
+  const gameUrl = `http://127.0.0.1:${shownPort}/`;
+  const tiktokUsername = cleanUsername(options.tiktokUsername || process.env.TIKTOK_USERNAME || "silversecretsketchbook") || "silversecretsketchbook";
 
   if (!options.quiet) {
     log("");
-    log("Portrait Press is running.");
+    log("Print Booth is running.");
     log("");
-    log(`Control page (use this one):      ${controlUrl}`);
-    log(`Overlay (add this to your stream): http://127.0.0.1:${shownPort}/overlay`);
-    log("");
-    log("Leave this window open while you stream.");
+    log(`Open this link: ${gameUrl}`);
+    log(`Watching @${tiktokUsername}. It connects when the LIVE starts.`);
+    log(`Admin, only if you need it: http://127.0.0.1:${shownPort}/admin`);
     log("");
   }
 
-  if (options.openBrowser) openBrowser(controlUrl);
+  if (options.autoConnect) void live.start(tiktokUsername);
+  if (options.openBrowser) openBrowser(gameUrl);
 
   return {
     port: shownPort,
-    controlUrl,
+    controlUrl: gameUrl,
     close: async () => {
       clearInterval(flushTimer);
       clearInterval(pingTimer);

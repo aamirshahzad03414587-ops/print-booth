@@ -4,6 +4,7 @@ export function createLiveSession(options) {
   const onGift = options.onGift || (() => {});
   const onLike = options.onLike || (() => {});
   const onFollow = options.onFollow || (() => {});
+  const onConnected = options.onConnected || (() => {});
   const onStatus = options.onStatus || (() => {});
   const getOptions = options.getOptions || (() => ({}));
   const factory = options.factory || null;
@@ -49,7 +50,7 @@ export function createLiveSession(options) {
     if (offline) {
       return {
         offline: true,
-        detail: `@${desired} is not live yet. Still checking every few seconds…`,
+        detail: `@${desired} is not live yet. Checking again in about 30 seconds.`,
       };
     }
     const extra = needsKey
@@ -133,8 +134,9 @@ export function createLiveSession(options) {
           state: "waiting",
           username,
           roomId: "",
-          detail: "The LIVE has ended. Waiting for you to go live again…",
+          detail: "The LIVE has ended. Checking again in about 30 seconds.",
         });
+        scheduleRetry(gen, 30000);
       });
       conn.on("error", (err) => {
         if (gen !== generation) return;
@@ -165,11 +167,17 @@ export function createLiveSession(options) {
       attempt = 0;
       const roomId = String(state?.roomId || conn.roomId || "");
       log(`Connected to @${username}${roomId ? ` (room ${roomId})` : ""}. Gifts will print.`);
+      try {
+        await onConnected(conn);
+      } catch (err) {
+        warn("Gift pictures:", err?.message || err);
+      }
+      if (gen !== generation || desired !== username) return;
       onStatus({
         state: "live",
         username,
         roomId,
-        detail: "Connected. Gifts will print on the overlay.",
+        detail: "Connected. Gifts will print.",
       });
     } catch (err) {
       if (gen !== generation) return;
@@ -182,7 +190,7 @@ export function createLiveSession(options) {
         roomId: "",
         detail: info.detail,
       });
-      const delay = info.offline ? 20000 : Math.min(30000, 2000 * 2 ** Math.min(attempt - 1, 4));
+      const delay = info.offline ? 30000 : Math.min(30000, 2000 * 2 ** Math.min(attempt - 1, 4));
       scheduleRetry(gen, delay);
     }
   }

@@ -58,7 +58,7 @@ test("live session retries when offline, reconnects after a drop, and stops clea
   await session.start("https://www.tiktok.com/@Cool.User/live");
   await flushUntil(() => statuses.at(-1)?.state === "live");
   assert.deepEqual(seenUsers, ["Cool.User", "Cool.User"]);
-  assert.equal(delays[0], 20000);
+  assert.equal(delays[0], 30000);
   assert.equal(statuses.some((status) => status.state === "waiting"), true);
   assert.match(statuses.find((status) => status.state === "waiting").detail, /not live yet/i);
   assert.equal(statuses.at(-1).roomId, "555");

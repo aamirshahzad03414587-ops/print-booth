@@ -8,6 +8,7 @@ if (!Number.isFinite(major) || major < 18) {
 
 const running = await startServer({
   openBrowser: process.env.OPEN_BROWSER !== "0",
+  autoConnect: process.env.AUTO_CONNECT !== "0",
 });
 
 async function shutdown() {

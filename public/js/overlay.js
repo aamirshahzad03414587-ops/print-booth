@@ -8,7 +8,9 @@ const sheetHost = document.getElementById("sheetHost");
 const head = document.getElementById("head");
 const statusBox = document.getElementById("statusBox");
 const boothName = document.getElementById("boothName");
-const fs = document.getElementById("fs");
+const startHint = document.getElementById("startHint");
+const liveDot = document.getElementById("liveDot");
+const guide = document.getElementById("guide");
 const testPanel = document.getElementById("testPanel");
 const paper = document.getElementById("paper");
 
@@ -351,6 +353,33 @@ function resetPrinter() {
   resolveIdle();
 }
 
+function renderGuide(gifts) {
+  if (!Array.isArray(gifts) || !gifts.length) return;
+  guide.replaceChildren();
+  for (const gift of gifts) {
+    const fig = document.createElement("figure");
+    const img = document.createElement("img");
+    img.alt = gift.name || "";
+    const src = gift.image || "";
+    img.src = src.startsWith("http") ? imageSrc(src) : src;
+    const cap = document.createElement("figcaption");
+    const title = document.createElement("span");
+    title.textContent = gift.coins ? `${gift.name} ${gift.coins}` : gift.name;
+    const prints = document.createElement("span");
+    prints.className = "prints";
+    prints.textContent = gift.prints || "";
+    cap.append(title, prints);
+    fig.append(img, cap);
+    guide.append(fig);
+  }
+}
+
+function applyStatus(status) {
+  const on = status?.state === "live";
+  liveDot.classList.toggle("on", on);
+  liveDot.title = on ? "Connected to the LIVE" : "Waiting for the LIVE";
+}
+
 function applySettings(next) {
   if (!next) return;
   settings = { ...settings, ...next };
@@ -375,6 +404,8 @@ function connectWs() {
     let message;
     try { message = JSON.parse(event.data); } catch { return; }
     if (message.type === "welcome" || message.type === "settings") applySettings(message.settings);
+    if (message.type === "welcome" || message.type === "status") applyStatus(message.status);
+    if (message.type === "welcome" || message.type === "giftGuide") renderGuide(message.giftGuide || message.gifts);
     if (message.type === "jobs" || message.type === "notice") {
       const notes = message.notices?.length ? message.notices : (message.notice || message.text ? [message.notice || message.text] : []);
       if (notes.length) audio.chime();
@@ -402,15 +433,22 @@ async function wake() {
   try { await navigator.wakeLock?.request("screen"); } catch { /* not allowed yet */ }
 }
 
-fs.addEventListener("click", async () => {
+async function tapToStart() {
+  startHint.hidden = true;
   audio.unlock();
   await wake();
+  const root = document.documentElement;
   try {
-    if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
-  } catch { /* some browsers need Safari's webkit prefix */ }
-  try { await document.documentElement.webkitRequestFullscreen?.(); } catch { /* ignore */ }
-  fs.hidden = true;
+    if (!document.fullscreenElement) await root.requestFullscreen();
+  } catch { /* Safari uses a prefixed method */ }
+  try { await root.webkitRequestFullscreen?.(); } catch { /* ignore */ }
+}
+
+startHint.addEventListener("click", (event) => {
+  event.stopPropagation();
+  tapToStart();
 });
+window.addEventListener("pointerdown", () => { tapToStart(); }, { once: true });
 
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") wake();
